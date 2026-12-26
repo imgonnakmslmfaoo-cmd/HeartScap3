@@ -6,9 +6,18 @@ Um pequeno universo para conversar, criar grupos e conhecer personagens.
 - Expo SDK 58
 - React Native
 - Web com React Native Web
+- Supabase Auth e Postgres
 
 ## Publicação
 O GitHub Actions exporta a versão web com Expo e publica em GitHub Pages sempre que há atualização na branch `main`.
 
-## Estado atual
-A interface, os grupos e as mensagens ainda usam estado local no navegador. O formulário de entrada é apenas uma demonstração visual: autenticação real, persistência compartilhada e integração com Supabase ainda precisam ser implementadas.
+## Integração com Supabase
+- Cadastro e login com e-mail e senha.
+- Perfil criado automaticamente pelo gatilho do banco.
+- Grupos, conversas e mensagens salvos no Supabase.
+- Sessão mantida entre aberturas do app.
+
+A chave usada no cliente é a chave pública (publishable); nenhuma chave secreta de servidor é incluída no aplicativo.
+
+## Próximas etapas
+Personagens personalizados, participação de várias pessoas nos grupos e respostas de personagens com IA ainda precisam ser implementados.
