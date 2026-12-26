@@ -41,6 +41,16 @@ export default function App() {
     setGroups(enriched);
   }
 
+  useEffect(()=>{
+    if(!activeGroup?.conversationId) return;
+    const channel=supabase.channel('messages-'+activeGroup.conversationId)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+activeGroup.conversationId},payload=>{
+        setMessages(prev=>prev.some(item=>item.id===payload.new.id)?prev:[...prev,payload.new]);
+      })
+      .subscribe();
+    return ()=>{supabase.removeChannel(channel);};
+  },[activeGroup?.conversationId]);
+
   async function openGroup(group){
     if(!group.conversationId){Alert.alert('Conversa','Este grupo ainda não tem uma conversa.');return;}
     setActiveGroup(group);
@@ -87,7 +97,7 @@ export default function App() {
     if(!body||!activeGroup||!session?.user)return;
     const {data,error}=await supabase.from('messages').insert({conversation_id:activeGroup.conversationId,sender_id:session.user.id,body}).select('id,body,sender_id,created_at').single();
     if(error){Alert.alert('Mensagem não enviada',error.message);return;}
-    setMessages(prev=>[...prev,data]);setMessage('');
+    setMessages(prev=>prev.some(item=>item.id===data.id)?prev:[...prev,data]);setMessage('');
   }
 
   async function logout(){
