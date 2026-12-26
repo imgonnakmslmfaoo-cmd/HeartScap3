@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Heartscape",
+    "slug": "heartscape",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {},
+    "web": {
+      "bundler": "metro"
+    },
+    "experiments": {
+      "baseUrl": "/HeartScap3"
+    }
+  }
+}
